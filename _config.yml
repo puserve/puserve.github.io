@@ -4,11 +4,19 @@ formspree_id: "xzeegbpp"
 
 # Alamat Web App Google Apps Script (berakhiran /exec) untuk form kontak, newsletter, dan balasan otomatis.
 # Selama kosong, formulir memakai Formspree di atas sebagai cadangan.
-contact_endpoint: "https://script.google.com/macros/s/AKfycbyI-efd7xbw2Kwh_KBwXTLXBczRaderCtB6Wm089EHVh1TjdHpZ4hP0WdKZyJgkwhNlxw/exec"
+contact_endpoint: ""
 
 # Analitik ringan tanpa cookie (opsional). Daftar gratis di goatcounter.com, lalu isi kode situs di sini.
 # Contoh: kalau alamat dashboard Anda https://puserve.goatcounter.com, isi dengan "puserve". Kosong = analitik mati.
 goatcounter_code: ""
+
+# Gambar utama beranda untuk thumbnail di Google dan pratinjau saat link dibagikan.
+# Isi dengan PATH file di repo, contoh: "/uploads/foto-beranda.jpg" (disarankan foto asli 1200x630, tanpa teks di dalamnya).
+# Kosong = memakai og-default.png.
+home_image: ""
+
+# Kode verifikasi Google Search Console (metode "HTML tag"). Isi bagian content="..." saja. Kosong = tidak dipasang.
+google_site_verification: ""
 
 url: "https://puserve.github.io"
 timezone: "Asia/Jakarta"
@@ -59,4 +67,3 @@ defaults:
     values:
       layout: "event-single"
       permalink: "/events/:slug/"
-
