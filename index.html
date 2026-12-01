@@ -8,15 +8,28 @@
     <meta name="view-transition" content="same-origin">
 
     <title>PUSERVE | President University Serve Environment</title>
+    <meta name="description" content="PUSERVE (President University Serve Environment): environmental action, education, and sustainability programs at President University.">
+    <link rel="canonical" href="https://puserve.github.io/">
+    <meta name="robots" content="max-image-preview:large">
+    {% if site.google_site_verification != nil and site.google_site_verification != '' %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
 
-    <link rel="preload" as="image" href="PUSERVE BG.webp">
-    <link rel="preload" as="image" href="logos/LOGO_PUSERVE.png">
+    <!-- Hanya gambar utama yang di-preload (logo tidak perlu, agar tidak berebut bandwidth di koneksi lambat) -->
+    <link rel="preload" as="image" href="PUSERVE BG.webp" fetchpriority="high">
 
     <meta property="og:title" content="PUSERVE | Official Portal">
     <meta property="og:description" content="Real Environmental Action, Education, and Sustainability at President University.">
-    <meta property="og:image" content="https://puserve.github.io/logos/LOGO_PUSERVE.png">
+    {% comment %} Gambar utama beranda. Ganti lewat home_image di _config.yml (kosong = og-default.png). {% endcomment %}
+    {% assign home_img = site.home_image | default: '/og-default.png' | prepend: '/' | replace: '//', '/' %}
+    {% assign home_img_url = home_img | prepend: 'https://puserve.github.io' | uri_escape %}
+    <meta property="og:image" content="{{ home_img_url }}">
+    {% if site.home_image == nil or site.home_image == '' %}
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    {% endif %}
+    <meta name="twitter:card" content="summary_large_image">
     <meta property="og:url" content="https://puserve.github.io">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PUSERVE">
 
     <link rel="icon" type="image/png" href="logos/LOGO_PUSERVE.png">
     <link rel="apple-touch-icon" href="logos/LOGO_PUSERVE.png">
@@ -25,15 +38,52 @@
     <meta name="application-name" content="PUSERVE">
     <link rel="manifest" href="manifest.json">
 
+    <!-- Data terstruktur untuk Google (Organisasi) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NGO",
+      "name": "PUSERVE",
+      "alternateName": "President University Serve Environment",
+      "url": "https://puserve.github.io/",
+      "logo": "https://puserve.github.io/logos/LOGO_PUSERVE.png",
+      "description": "A movement focused on environmental protection, sustainability, and social service at President University.",
+      "parentOrganization": { "@type": "Organization", "name": "CEDRS, President University" },
+      "sameAs": ["https://www.instagram.com/puserve.presuniv", "https://www.tiktok.com/@puserve.presuniv"]
+    }
+    </script>
+
+    <!-- Nama situs untuk hasil pencarian Google (agar tidak tampil sebagai "GitHub") -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "PUSERVE",
+      "alternateName": ["President University Serve Environment"],
+      "url": "https://puserve.github.io/"
+    }
+    </script>
+
+    <!-- Gambar utama halaman (dipakai Google untuk thumbnail) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "url": "https://puserve.github.io/",
+      "name": "PUSERVE | President University Serve Environment",
+      "primaryImageOfPage": { "@type": "ImageObject", "url": {{ home_img_url | jsonify }} }
+    }
+    </script>
+
     <link rel="stylesheet" href="style.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 </head>
 <body>
 
     {% include navbar.html %}
 
+    <div id="main" role="main">
     <section class="hero-light">
-        <img src="PUSERVE BG.webp" class="bg-img" alt="Background">
+        <img src="PUSERVE BG.webp" class="bg-img" alt="" fetchpriority="high" decoding="async">
         <div class="hero-overlay-light"></div>
 
         <div class="aqi-top-left animate-fade-up delay-1">
@@ -195,6 +245,8 @@
         </div>
     </section>
 
+    </div>
+
     {% include footer.html %}
 
 <script>
@@ -267,7 +319,7 @@
         const img = assetUrl(fm.thumbnail, FALLBACK_IMG);
         return `
         <a href="${fm.url}" class="card trans-link">
-            <img src="${img}" class="card-img" alt="" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+            <img src="${img}" class="card-img" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
             <div class="card-body">
                 <span class="card-tag">${esc(fm.status || defaultTag)}</span>
                 <h3 class="card-title">${esc(title)}</h3>
