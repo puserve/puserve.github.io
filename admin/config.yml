@@ -120,6 +120,7 @@ collections:
         file: "_data/maintenance.yml"
         fields:
           - {label: "Aktifkan mode maintenance", name: "enabled", widget: "boolean", default: false, hint: "Aktif = semua pengunjung diarahkan ke halaman maintenance. Perubahan tampil sekitar 1-2 menit setelah disimpan. Halaman admin ini tetap bisa dibuka."}
+          - {label: "Kunci intip (preview)", name: "preview_key", widget: "string", default: "puserve-intip", hint: "Buka puserve.github.io/?preview=KUNCI untuk melihat web asli saat maintenance. Ganti ke ?preview=off untuk keluar. Bukan pengaman sungguhan, hanya pintu belakang."}
       - label: "Impact & Live Campaigns"
         name: "stats"
         file: "_data/stats.yml"
