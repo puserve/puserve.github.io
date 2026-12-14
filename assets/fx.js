@@ -82,28 +82,46 @@
   addEventListener('scroll', () => { progress(); if (!running) draw(performance.now()); }, { passive: true });
   new IntersectionObserver(([en]) => (en.isIntersecting && !document.hidden ? start() : stop())).observe(hero);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-  // Animasi masuk: foto hero terbuka dari tengah, sekali per sesi. Teks dan menu langsung bisa dipakai.
+  // Animasi masuk: layar hijau polos dengan garis progres asli. Animasi baru jalan setelah semua bahan siap.
   (function () {
-    var d = document.documentElement;
-    if (!d.classList.contains('hero-intro')) return;
-    var img = hero.querySelector('.bg-img'), ov = hero.querySelector('.hero-overlay-light');
+    var d = document.documentElement, pre = document.getElementById('pre');
+    if (!d.classList.contains('hero-intro') || !pre) return;
     try { sessionStorage.setItem('puserve_hero', '1'); } catch (e) {}
-    function go() {
-      var clip = [{ clipPath: 'inset(38% 38% 38% 38% round 8px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }];
-      var opt = { duration: 1300, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'both' };
-      var anims = [];
-      if (img) {
-        anims.push(img.animate(clip, opt));
-        anims.push(img.animate([{ scale: '1.18' }, { scale: '1' }], { duration: 1700, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' }));
-      }
-      if (ov) anims.push(ov.animate(clip, opt));
-      d.classList.remove('hero-intro');
-      anims.forEach(function (a) { a.finished.then(function () { a.cancel(); }).catch(function () {}); });
+    var bar = pre.querySelector('i'), img = hero.querySelector('.bg-img'), ov = hero.querySelector('.hero-overlay-light');
+    var imgs = [img, hero.querySelector('.floating-thumb img'), document.querySelector('nav img')].filter(Boolean);
+    var total = imgs.length + 1, done = 0, started = false;
+    function tick() {
+      done++; bar.style.transform = 'scaleX(' + Math.min(done / total, 1) + ')';
+      if (done >= total) setTimeout(go, 280);
     }
-    if (img && !img.complete) {
-      var done = false, run = function () { if (!done) { done = true; go(); } };
-      img.addEventListener('load', run, { once: true });
-      setTimeout(run, 1200);
-    } else { go(); }
+    imgs.forEach(function (im) {
+      if (im.complete) { tick(); return; }
+      var once = false, f = function () { if (!once) { once = true; tick(); } };
+      im.addEventListener('load', f); im.addEventListener('error', f);
+    });
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(tick);
+    setTimeout(function () { bar.style.transform = 'scaleX(1)'; setTimeout(go, 280); }, 2500); // batas tunggu
+    function go() {
+      if (started) return; started = true;
+      var ease = 'cubic-bezier(.77,0,.175,1)', out = 'cubic-bezier(.16,1,.3,1)', all = [];
+      function play(el, kf, o) { if (el) all.push(el.animate(kf, Object.assign({ fill: 'both' }, o))); }
+      var clip = [{ clipPath: 'inset(38% 38% 38% 38% round 8px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }];
+      var rise = [{ opacity: 0, translate: '0 36px' }, { opacity: 1, translate: '0 0' }];
+      var fade = [{ opacity: 0 }, { opacity: 1 }];
+      play(img, clip, { duration: 1300, easing: ease });
+      play(img, [{ scale: '1.18' }, { scale: '1' }], { duration: 1700, easing: out });
+      play(ov, clip, { duration: 1300, easing: ease });
+      play(hero.querySelector('.hero-content-center'), rise, { duration: 900, delay: 550, easing: out });
+      play(document.querySelector('nav'), [{ translate: '0 -100%' }, { translate: '0 0' }], { duration: 800, delay: 700, easing: out });
+      play(c, fade, { duration: 1000, delay: 700 });
+      play(hero.querySelector('.aqi-top-left'), fade, { duration: 700, delay: 900 });
+      play(hero.querySelector('.floating-thumb'), fade, { duration: 700, delay: 1000 });
+      d.classList.remove('hero-intro');
+      if (pre.parentNode) pre.parentNode.removeChild(pre);
+      setTimeout(function () {
+        d.classList.remove('hero-green');
+        all.forEach(function (a) { try { a.cancel(); } catch (e) {} });
+      }, 2100);
+    }
   })();
 })();
