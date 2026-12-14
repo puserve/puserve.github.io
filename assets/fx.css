@@ -1,8 +1,8 @@
-/* PUSERVE FX: globe 3D + scroll hero. Tidak mengubah konten. */
+/* PUSERVE FX v2: hero 3D, scroll 3D, tanpa efek template. Konten tidak diubah. */
 .hero-light { --p: 0; perspective: 1100px; }
 .fx-globe { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
 
-/* Wordmark & teks hero mundur ke dalam layar saat di-scroll */
+/* Hero mundur ke dalam layar saat di-scroll */
 .hero-content-center {
   transform-origin: 50% 60%;
   transform: translate3d(0, calc(var(--p) * -60px), calc(var(--p) * -420px)) rotateX(calc(var(--p) * 38deg));
@@ -10,24 +10,55 @@
   will-change: transform, opacity;
 }
 .bg-img { transform: scale(calc(1 + var(--p) * 0.12)); filter: saturate(calc(1 - var(--p) * 0.6)); }
-.aqi-top-left, .floating-thumb { opacity: calc(1 - var(--p) * 2); }
+.aqi-top-left { opacity: calc(1 - var(--p) * 2); }
+
+/* Buang efek bergaya template: kaca blur, teks gradient, glow, titik berdenyut, kursor daun */
+.glass-box-light { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(255,255,255,.9) !important; border: 1px solid rgba(10,54,34,.18) !important; border-radius: 6px !important; box-shadow: none !important; }
+body.eco-mode .glass-box-light { background: rgba(5,24,16,.9) !important; border-color: rgba(255,255,255,.16) !important; }
+.grad-text-1, .grad-text-2, body.eco-mode .grad-text-1, body.eco-mode .grad-text-2 { background: none !important; -webkit-text-fill-color: currentColor !important; color: inherit !important; }
+.font-serif.glow-s, body.eco-mode .font-serif.glow-s { animation: none !important; text-shadow: none !important; }
+.pulsing-dot, .skeleton { animation: none !important; }
+.pulsing-dot { box-shadow: none !important; }
+.cursor-leaf { display: none !important; }
+
+/* Teks hero muncul dengan sapuan topeng (bukan fade-up generik). Dijeda sampai animasi masuk selesai. */
+@keyframes fxWipe {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(.5em); }
+  to   { clip-path: inset(-6% -3% -6% -3%); transform: none; }
+}
+.animate-fade-up { opacity: 1; animation-name: fxWipe; animation-duration: .9s; animation-timing-function: cubic-bezier(.16,1,.3,1); animation-fill-mode: both; }
+.floating-thumb.animate-fade-up { opacity: calc(1 - var(--p) * 2); }
+
+/* Scroll 3D: tiap bagian miring masuk dari kedalaman, lalu tenang, lalu mundur sedikit saat keluar */
+@supports (animation-timeline: view()) {
+  @keyframes fxDepth {
+    0%   { opacity: 0;   transform: perspective(1400px) rotateX(14deg) translateY(90px); }
+    28%  { opacity: 1;   transform: none; }
+    72%  { opacity: 1;   transform: none; }
+    100% { opacity: .35; transform: perspective(1400px) rotateX(-7deg) translateY(-50px); }
+  }
+  @keyframes fxCard {
+    from { opacity: 0; transform: perspective(900px) rotateY(-16deg) translateZ(-140px) translateY(40px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes fxTilt {
+    from { transform: perspective(1200px) rotateY(-9deg); }
+    50%  { transform: none; }
+    to   { transform: perspective(1200px) rotateY(9deg); }
+  }
+  .section-container { animation: fxDepth linear both; animation-timeline: view(); }
+  .events-grid > *, .impact-item { animation: fxCard linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  .voices-card-landscape { animation: fxTilt linear both; animation-timeline: view(); }
+}
 
 /* Foto yang belum ada (fallback logo) jadi placeholder rapi */
-.card-img[src$="LOGO_PUSERVE.png"] {
-  object-fit: contain; padding: 48px;
-  background: radial-gradient(circle at 50% 40%, #134a30, #051810 75%);
-}
-.team-img[src$="LOGO_PUSERVE.png"] {
-  object-fit: contain; padding: 30px;
-  background: radial-gradient(circle at 50% 35%, #134a30, #051810 80%);
-}
+.card-img[src$="LOGO_PUSERVE.png"] { object-fit: contain; padding: 48px; background: radial-gradient(circle at 50% 40%, #134a30, #051810 75%); }
+.team-img[src$="LOGO_PUSERVE.png"] { object-fit: contain; padding: 30px; background: radial-gradient(circle at 50% 35%, #134a30, #051810 80%); }
 
-/* Fokus keyboard yang jelas */
-a:focus-visible, button:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 3px solid #fcd34d; outline-offset: 3px;
-}
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #fcd34d; outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-content-center, .bg-img { transform: none !important; }
-  .massive-title-light { animation: none !important; opacity: 1 !important; }
+  .animate-fade-up { animation: none !important; clip-path: none; }
+  .section-container, .events-grid > *, .impact-item, .voices-card-landscape { animation: none !important; }
 }
