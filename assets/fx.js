@@ -82,4 +82,28 @@
   addEventListener('scroll', () => { progress(); if (!running) draw(performance.now()); }, { passive: true });
   new IntersectionObserver(([en]) => (en.isIntersecting && !document.hidden ? start() : stop())).observe(hero);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  // Animasi masuk: foto hero terbuka dari tengah, sekali per sesi. Teks dan menu langsung bisa dipakai.
+  (function () {
+    var d = document.documentElement;
+    if (!d.classList.contains('hero-intro')) return;
+    var img = hero.querySelector('.bg-img'), ov = hero.querySelector('.hero-overlay-light');
+    try { sessionStorage.setItem('puserve_hero', '1'); } catch (e) {}
+    function go() {
+      var clip = [{ clipPath: 'inset(38% 38% 38% 38% round 8px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }];
+      var opt = { duration: 1300, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'both' };
+      var anims = [];
+      if (img) {
+        anims.push(img.animate(clip, opt));
+        anims.push(img.animate([{ scale: '1.18' }, { scale: '1' }], { duration: 1700, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' }));
+      }
+      if (ov) anims.push(ov.animate(clip, opt));
+      d.classList.remove('hero-intro');
+      anims.forEach(function (a) { a.finished.then(function () { a.cancel(); }).catch(function () {}); });
+    }
+    if (img && !img.complete) {
+      var done = false, run = function () { if (!done) { done = true; go(); } };
+      img.addEventListener('load', run, { once: true });
+      setTimeout(run, 1200);
+    } else { go(); }
+  })();
 })();
