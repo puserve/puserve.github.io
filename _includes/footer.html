@@ -78,6 +78,8 @@
 </div>
 
 <!-- FOOTER -->
+<div id="toast"><span id="toast-msg"></span></div>
+
 <footer>
     <div class="footer-grid">
         <div class="footer-brand">
@@ -229,7 +231,7 @@
         // ===== PENGIRIMAN FORM =====
         // Alamat tujuan diatur di _config.yml: contact_endpoint (Google Apps Script) atau formspree_id (cadangan).
         // true = pesan error menampilkan penyebab teknis (untuk uji coba). Ubah ke false kalau sudah stabil.
-        const FORM_DEBUG = true;
+        const FORM_DEBUG = false;
         const isAppsScript = (url) => /script\.google(usercontent)?\.com/.test(url);
 
         async function submitForm(form) {
