@@ -115,6 +115,11 @@ collections:
   - name: "settings"
     label: "Web Settings & Stats"
     files:
+      - label: "Mode Maintenance (Matikan Web Sementara)"
+        name: "maintenance"
+        file: "_data/maintenance.yml"
+        fields:
+          - {label: "Aktifkan mode maintenance", name: "enabled", widget: "boolean", default: false, hint: "Aktif = semua pengunjung diarahkan ke halaman maintenance. Perubahan tampil sekitar 1-2 menit setelah disimpan. Halaman admin ini tetap bisa dibuka."}
       - label: "Impact & Live Campaigns"
         name: "stats"
         file: "_data/stats.yml"
