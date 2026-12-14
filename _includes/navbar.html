@@ -31,8 +31,14 @@
 
 
 <style>
-    /* Animasi masuk beranda: foto hero terbuka dari tengah. Hanya aktif saat html.hero-intro dipasang. */
+    /* Animasi masuk beranda: layar hijau polos + garis progres, lalu foto hero terbuka setelah semua siap */
+    #pre { position: fixed; inset: 0; z-index: 99999; background: #051810; }
+    #pre i { position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: #fcd34d; transform-origin: 0 50%; transform: scaleX(0); transition: transform .35s ease-out; }
+    html.hero-intro { overflow: hidden; }
     html.hero-intro .bg-img, html.hero-intro .hero-overlay-light { clip-path: inset(38% 38% 38% 38% round 8px); }
+    html.hero-intro .hero-content-center, html.hero-intro .aqi-top-left, html.hero-intro .floating-thumb, html.hero-intro .fx-globe { opacity: 0; }
+    html.hero-intro nav { translate: 0 -100%; }
+    html.hero-green .hero-light { background: #051810 !important; }
 </style>
 <script>
     (function () {
@@ -41,8 +47,14 @@
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         try { if (sessionStorage.getItem('puserve_hero')) return; } catch (e) { return; }
         var d = document.documentElement;
-        d.classList.add('hero-intro');
-        setTimeout(function () { d.classList.remove('hero-intro'); }, 3500); // pengaman kalau skrip gagal
+        d.classList.add('hero-intro', 'hero-green');
+        var pre = document.createElement('div');
+        pre.id = 'pre'; pre.setAttribute('aria-hidden', 'true'); pre.innerHTML = '<i></i>';
+        document.body.insertBefore(pre, document.body.firstChild);
+        setTimeout(function () { // pengaman kalau skrip gagal
+            d.classList.remove('hero-intro', 'hero-green');
+            if (pre.parentNode) pre.parentNode.removeChild(pre);
+        }, 5000);
     })();
 </script>
 
