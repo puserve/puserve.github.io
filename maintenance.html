@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>PUSERVE | Lagi dirapikan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #0a2a1b; --leaf: #8bada0; --yellow: #fcd34d; --text: #eef4f0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh; background: var(--bg); color: var(--text);
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            display: flex; align-items: center; justify-content: center; padding: 32px;
+        }
+        .wrap { display: flex; align-items: flex-end; gap: clamp(28px, 7vw, 90px); max-width: 880px; width: 100%; }
+        .text { flex: 1; min-width: 0; }
+        .brand { font-family: 'Playfair Display', serif; font-weight: 800; font-size: clamp(2.8rem, 9vw, 5.5rem); line-height: 1; margin-bottom: 28px; }
+        h1 { font-size: clamp(1.3rem, 3.4vw, 1.8rem); font-weight: 600; line-height: 1.35; margin-bottom: 14px; }
+        p { color: var(--leaf); line-height: 1.75; max-width: 46ch; }
+        .en { margin-top: 26px; font-size: 0.95rem; }
+        a { color: var(--yellow); text-underline-offset: 4px; }
+        a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+
+        svg { width: clamp(120px, 22vw, 210px); flex: none; overflow: visible; }
+        .draw { fill: none; stroke: var(--leaf); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: grow 2.4s ease-out forwards; }
+        .leaf { fill: var(--leaf); opacity: 0; transform-box: fill-box; transform-origin: 0% 100%; animation: unfurl 1.2s ease-out forwards; }
+        .leaf.right { transform-origin: 100% 100%; }
+        .plant { transform-origin: 100px 250px; animation: sway 9s ease-in-out 3s infinite; }
+        .ground { stroke: var(--leaf); stroke-width: 3; stroke-linecap: round; opacity: 0.5; }
+        .bud { fill: var(--yellow); opacity: 0; animation: bloom 0.8s ease-out 3s forwards; }
+        @keyframes grow { to { stroke-dashoffset: 0; } }
+        @keyframes unfurl { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
+        @keyframes bloom { to { opacity: 1; } }
+        @keyframes sway { 0%, 100% { transform: rotate(-1.8deg); } 50% { transform: rotate(1.8deg); } }
+        @media (max-width: 560px) { .wrap { flex-direction: column-reverse; align-items: flex-start; } }
+        @media (prefers-reduced-motion: reduce) {
+            .draw { animation: none; stroke-dashoffset: 0; }
+            .leaf, .bud { animation: none; opacity: 1; }
+            .plant { animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="text">
+            <div class="brand">PUSERVE</div>
+            <h1>Website ini lagi kami rapikan.</h1>
+            <p>Beberapa halaman mungkin belum bisa dibuka untuk sementara. Kabar terbaru kami taruh di <a href="https://www.instagram.com/puserve.presuniv" target="_blank" rel="noopener">Instagram</a>.</p>
+            <p class="en">We're tidying up the website, so some pages may be unavailable for now. Updates are on <a href="https://www.instagram.com/puserve.presuniv" target="_blank" rel="noopener">Instagram</a>.</p>
+        </div>
+        <svg viewBox="0 0 200 260" aria-hidden="true">
+            <line class="ground" x1="40" y1="252" x2="160" y2="252"/>
+            <g class="plant">
+                <path class="draw" pathLength="1" d="M100 250 C98 200 104 150 100 90"/>
+                <path class="leaf" style="animation-delay:1.2s" d="M100 190 C70 190 48 170 44 142 C72 140 98 158 100 190Z"/>
+                <path class="leaf right" style="animation-delay:1.7s" d="M100 150 C130 150 152 130 156 102 C128 100 102 118 100 150Z"/>
+                <path class="leaf" style="animation-delay:2.2s" d="M100 112 C80 112 66 98 64 80 C82 80 98 92 100 112Z"/>
+                <circle class="bud" cx="100" cy="84" r="7"/>
+            </g>
+        </svg>
+    </div>
+</body>
+</html>
