@@ -76,7 +76,6 @@
     </script>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="assets/fx.css">
 </head>
 <body>
 
@@ -171,7 +170,7 @@
                         <h3 data-en="{{ camp.title_en }}" data-id="{{ camp.title_id }}">{{ camp.title_en }}</h3>
                         <p data-en="{{ camp.target_en }}" data-id="{{ camp.target_id }}">{{ camp.target_en }}</p>
                     </div>
-                    {% if camp.percentage and camp.percentage > 0 %}<div class="campaign-percentage counter-camp" data-target="{{ camp.percentage }}">0%</div>{% else %}<div class="campaign-percentage" data-en="New" data-id="Baru">New</div>{% endif %}
+                    {% if camp.percentage and camp.percentage > 0 %}<div class="campaign-percentage roll-camp" data-target="{{ camp.percentage }}">0%</div>{% else %}<div class="campaign-percentage" data-en="New" data-id="Baru">New</div>{% endif %}
                 </div>
                 <div class="progress-track"><div class="progress-fill" style="width: {{ camp.percentage }}%;"></div></div>
                 <p class="campaign-subtext" data-en="{{ camp.current_en }}" data-id="{{ camp.current_id }}">{{ camp.current_en }}</p>
@@ -489,6 +488,5 @@
     }
 })();
 </script>
-<script src="assets/fx.js" defer></script>
 </body>
 </html>
