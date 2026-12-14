@@ -17,11 +17,32 @@
     document.querySelectorAll('.modal-overlay, #easter-egg-modal').forEach(function (m) { m.setAttribute('data-lenis-prevent', ''); });
   }
 
-  // Scroll 3D: tiap bagian terangkat dari kedalaman mengikuti scroll
-  // Hanya di beranda: halaman dengan banyak foto (Team) dibiarkan ringan
-  if (document.querySelector('.hero-light')) gsap.utils.toArray('.section-container').forEach(function (s) {
-    gsap.fromTo(s, { opacity: 0, rotateX: 10, y: 80, transformPerspective: 1400, transformOrigin: '50% 100%' },
-      { opacity: 1, rotateX: 0, y: 0, ease: 'none', scrollTrigger: { trigger: s, start: 'top 95%', end: 'top 55%', scrub: 0.6 } });
+  // Scroll 3D untuk semua halaman: bagian, judul divisi Team, dan grid Team (per grup, bukan per foto)
+  function depth() {
+    gsap.utils.toArray('.section-container, .pg-section:not(.no-depth), .div-title, .team-grid-fixed').forEach(function (s) {
+      if (s.dataset.fxd) return; s.dataset.fxd = 1;
+      gsap.fromTo(s, { opacity: 0, rotateX: 10, y: 70, transformPerspective: 1400, transformOrigin: '50% 100%' },
+        { opacity: 1, rotateX: 0, y: 0, ease: 'none', scrollTrigger: { trigger: s, start: 'top 95%', end: 'top 60%', scrub: 0.6 } });
+    });
+  }
+  depth();
+
+  // About: divisi bergeser horizontal saat di-scroll (desktop). Di HP tetap geser jari biasa.
+  var rail = document.querySelector('.ab-rail');
+  if (rail) gsap.matchMedia().add('(min-width: 900px)', function () {
+    var track = rail.querySelector('.ab-track'), cards = [].slice.call(track.children);
+    rail.classList.add('pinned');
+    var dist = function () { return Math.max(track.scrollWidth - innerWidth + 80, 0); };
+    function tilt() {
+      cards.forEach(function (c) {
+        var r = c.getBoundingClientRect(), o = Math.max(-1, Math.min(1, ((r.left + r.width / 2) - innerWidth / 2) / innerWidth));
+        gsap.set(c, { rotateY: o * -22, z: -Math.abs(o) * 120, transformPerspective: 1000 });
+      });
+    }
+    gsap.to(track, { x: function () { return -dist(); }, ease: 'none',
+      scrollTrigger: { trigger: rail, start: 'top 90px', end: function () { return '+=' + dist(); }, pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1, onUpdate: tilt, onRefresh: tilt } });
+    tilt();
+    return function () { rail.classList.remove('pinned'); gsap.set(cards, { clearProps: 'all' }); };
   });
 
   // Kartu masuk berurutan dengan putaran 3D (termasuk kartu yang dimuat belakangan)
@@ -38,7 +59,7 @@
   var queued = false;
   new MutationObserver(function () {
     if (queued) return; queued = true;
-    setTimeout(function () { queued = false; cards(); }, 250);
+    setTimeout(function () { queued = false; cards(); depth(); }, 250);
   }).observe(document.body, { childList: true, subtree: true });
 
   // Angka kampanye berputar seperti odometer
