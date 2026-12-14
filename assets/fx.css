@@ -1,0 +1,33 @@
+/* PUSERVE FX: globe 3D + scroll hero. Tidak mengubah konten. */
+.hero-light { --p: 0; perspective: 1100px; }
+.fx-globe { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+
+/* Wordmark & teks hero mundur ke dalam layar saat di-scroll */
+.hero-content-center {
+  transform-origin: 50% 60%;
+  transform: translate3d(0, calc(var(--p) * -60px), calc(var(--p) * -420px)) rotateX(calc(var(--p) * 38deg));
+  opacity: calc(1 - var(--p) * 1.4);
+  will-change: transform, opacity;
+}
+.bg-img { transform: scale(calc(1 + var(--p) * 0.12)); filter: saturate(calc(1 - var(--p) * 0.6)); }
+.aqi-top-left, .floating-thumb { opacity: calc(1 - var(--p) * 2); }
+
+/* Foto yang belum ada (fallback logo) jadi placeholder rapi */
+.card-img[src$="LOGO_PUSERVE.png"] {
+  object-fit: contain; padding: 48px;
+  background: radial-gradient(circle at 50% 40%, #134a30, #051810 75%);
+}
+.team-img[src$="LOGO_PUSERVE.png"] {
+  object-fit: contain; padding: 30px;
+  background: radial-gradient(circle at 50% 35%, #134a30, #051810 80%);
+}
+
+/* Fokus keyboard yang jelas */
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #fcd34d; outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content-center, .bg-img { transform: none !important; }
+  .massive-title-light { animation: none !important; opacity: 1 !important; }
+}
