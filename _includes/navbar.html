@@ -31,6 +31,22 @@
 
 
 <style>
+    /* Animasi masuk beranda: foto hero terbuka dari tengah. Hanya aktif saat html.hero-intro dipasang. */
+    html.hero-intro .bg-img, html.hero-intro .hero-overlay-light { clip-path: inset(38% 38% 38% 38% round 8px); }
+</style>
+<script>
+    (function () {
+        var path = location.pathname;
+        if (path !== '/' && path !== '/index.html') return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try { if (sessionStorage.getItem('puserve_hero')) return; } catch (e) { return; }
+        var d = document.documentElement;
+        d.classList.add('hero-intro');
+        setTimeout(function () { d.classList.remove('hero-intro'); }, 3500); // pengaman kalau skrip gagal
+    })();
+</script>
+
+<style>
     /* Pill menu: tepi depan bergerak cepat, tepi belakang menyusul pelan */
     @property --pl { syntax: '<length-percentage>'; inherits: false; initial-value: 50%; }
     @property --pr { syntax: '<length-percentage>'; inherits: false; initial-value: 50%; }
