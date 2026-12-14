@@ -18,7 +18,8 @@
   }
 
   // Scroll 3D: tiap bagian terangkat dari kedalaman mengikuti scroll
-  gsap.utils.toArray('.section-container').forEach(function (s) {
+  // Hanya di beranda: halaman dengan banyak foto (Team) dibiarkan ringan
+  if (document.querySelector('.hero-light')) gsap.utils.toArray('.section-container').forEach(function (s) {
     gsap.fromTo(s, { opacity: 0, rotateX: 10, y: 80, transformPerspective: 1400, transformOrigin: '50% 100%' },
       { opacity: 1, rotateX: 0, y: 0, ease: 'none', scrollTrigger: { trigger: s, start: 'top 95%', end: 'top 55%', scrub: 0.6 } });
   });
@@ -37,7 +38,7 @@
   var queued = false;
   new MutationObserver(function () {
     if (queued) return; queued = true;
-    requestAnimationFrame(function () { queued = false; cards(); ScrollTrigger.refresh(); });
+    setTimeout(function () { queued = false; cards(); }, 250);
   }).observe(document.body, { childList: true, subtree: true });
 
   // Angka kampanye berputar seperti odometer
@@ -61,7 +62,7 @@
   // Tombol magnet (spring dari Motion, cadangan GSAP)
   var M = window.Motion;
   function to(b, x, y) { if (M && M.animate) M.animate(b, { x: x, y: y }, { type: 'spring', stiffness: 260, damping: 18 }); else gsap.to(b, { x: x, y: y, duration: 0.35 }); }
-  document.querySelectorAll('.btn-massive-primary, .btn-join').forEach(function (b) {
+  document.querySelectorAll('.btn-massive-primary').forEach(function (b) {
     b.addEventListener('pointermove', function (e) {
       var r = b.getBoundingClientRect();
       to(b, (e.clientX - r.left - r.width / 2) * 0.25, (e.clientY - r.top - r.height / 2) * 0.35);
