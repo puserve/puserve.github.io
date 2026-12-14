@@ -36,7 +36,7 @@
   }
 
   function draw(now) {
-    const dark = true;
+    const dark = document.body.classList.contains('eco-mode');
     const dot = dark ? '252,211,77' : '10,54,34';
     ctx.clearRect(0, 0, W, H);
     const e = p * p * (3 - 2 * p); // smoothstep
