@@ -1,3 +1,7 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Public+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/fx.css">
 {% if site.data.maintenance.enabled %}
 <script>
     // MODE MAINTENANCE: saklar ada di CMS (Web Settings & Stats > Mode Maintenance).
@@ -13,7 +17,10 @@
         var ok = false;
         try { ok = localStorage.getItem('puserve_preview') === '1'; } catch (e) {}
         if (!ok) {
-            if (location.pathname.indexOf('/maintenance') !== 0) location.replace('/maintenance.html');
+            if (location.pathname.indexOf('/maintenance') !== 0) {
+                document.documentElement.style.display = 'none';
+                location.replace('/maintenance.html');
+            }
             return;
         }
         var t = document.createElement('div');
@@ -35,7 +42,7 @@
         st.textContent = 'html.fx-wait{overflow:hidden}html.fx-wait .animate-fade-up{animation-play-state:paused!important}' +
             '#fx-intro{position:fixed;inset:0;z-index:99999;pointer-events:none}#fx-intro .a,#fx-intro .b{position:absolute;inset:0}' +
             '#fx-intro .a{background:#fcd34d}#fx-intro .b{background:#051810;display:flex;align-items:center;justify-content:center}' +
-            '#fx-intro .w{display:flex;font:800 clamp(2.6rem,11vw,7rem)/1.2 "Playfair Display",Georgia,serif;color:#eef4f0;letter-spacing:.03em}' +
+            '#fx-intro .w{display:flex;font:800 clamp(2.6rem,11vw,7rem)/1.2 Archivo,Arial,sans-serif;font-stretch:118%;color:#eef4f0;letter-spacing:.03em}' +
             '#fx-intro i{display:inline-block;overflow:hidden;font-style:normal}#fx-intro i span{display:inline-block;transform:translateY(115%)}';
         document.head.appendChild(st);
         d.classList.add('fx-wait');
@@ -67,11 +74,11 @@
     @media (min-width: 769px) {
         .nav-links { position: relative; isolation: isolate; }
         .nav-links::before {
-            content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-            background: color-mix(in srgb, var(--primary-green) 18%, transparent);
-            clip-path: inset(0 var(--pr) 0 var(--pl) round 999px);
+            content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 3px; pointer-events: none;
+            background: var(--primary-green);
+            clip-path: inset(0 var(--pr) 0 var(--pl));
         }
-        body.eco-mode .nav-links::before { background: color-mix(in srgb, var(--puserve-yellow) 22%, transparent); }
+        body.eco-mode .nav-links::before { background: var(--puserve-yellow); }
     }
 </style>
 
@@ -115,9 +122,9 @@
             var l = '50%', r = '50%', left = prevL;
             if (a) {
                 var u = ul.getBoundingClientRect(), b = a.getBoundingClientRect();
-                left = b.left - u.left - 8;
+                left = b.left - u.left;
                 l = Math.max(left, 0) + 'px';
-                r = Math.max(u.right - b.right - 8, 0) + 'px';
+                r = Math.max(u.right - b.right, 0) + 'px';
             }
             if (instant || prevL === null || !a) {
                 ul.style.transition = 'none';
@@ -143,3 +150,10 @@
         move(active, true);
     })();
 </script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" defer></script>
+<script src="/assets/fx.js" defer></script>
+<script src="/assets/motion.js" defer></script>
