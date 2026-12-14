@@ -76,6 +76,7 @@
     </script>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/fx.css">
 </head>
 <body>
 
@@ -304,12 +305,12 @@
         return data;
     }
 
-    // Error ditampilkan di halaman (hapus bagian <small> kalau sudah stabil)
+    // Error ditampilkan di halaman
     function showError(el, err) {
         console.error(err);
         if (!el) return;
         const msg = getLang() === 'EN' ? 'Failed to load data.' : 'Gagal memuat data.';
-        el.innerHTML = '<div class="empty-state" style="color:#ef4444;">' + msg + ' <small>(' + String(err.message || err) + ')</small></div>';
+        el.innerHTML = '<div class="empty-state" style="color:#ef4444;">' + msg + '</div>';
     }
 
     // ---------- KARTU EVENTS & NEWS ----------
@@ -488,5 +489,6 @@
     }
 })();
 </script>
+<script src="assets/fx.js" defer></script>
 </body>
 </html>
