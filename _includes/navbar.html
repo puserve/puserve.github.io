@@ -1,3 +1,9 @@
+{% if site.data.maintenance.enabled %}
+<script>
+    // Mode maintenance: dikontrol dari CMS (Web Settings & Stats > Mode Maintenance)
+    if (location.pathname.indexOf('/maintenance') !== 0) { location.replace('/maintenance.html'); }
+</script>
+{% endif %}
 <style>
     .nav-lang { background: none; border: 1px solid var(--card-border, rgba(0,0,0,0.15)); border-radius: 999px; padding: 6px 12px; font-family: inherit; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; color: var(--text-color); cursor: pointer; transition: 0.2s ease; }
     .nav-lang:hover { border-color: var(--primary-green); }
