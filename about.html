@@ -14,6 +14,36 @@
     <link rel="icon" type="image/png" href="logos/LOGO_PUSERVE.png">
     <link rel="stylesheet" href="style.css">
     {% include page-style.html %}
+
+    <style>
+        .ab-h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 800; line-height: 1.1; color: var(--text-color); margin: 0; }
+        .ab-split { display: grid; grid-template-columns: 1fr; gap: 24px; }
+        .ab-split .ab-side { align-self: start; }
+        .ab-year { display: block; margin-top: 14px; font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 800; line-height: 1; color: var(--primary-green); }
+        body.eco-mode .ab-year { color: var(--puserve-yellow); }
+        .ab-year small { display: block; font-size: .9rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+        .ab-prose { font-size: 1.15rem; line-height: 1.85; max-width: 62ch; }
+        .ab-prose p { margin: 0 0 1.1em; }
+        @media (min-width: 900px) {
+            .ab-split { grid-template-columns: 5fr 7fr; gap: 64px; }
+            .ab-split .ab-side { position: sticky; top: 110px; }
+        }
+        .ab-band { width: 100vw; margin-left: calc(50% - 50vw); background: var(--primary-green); color: #fff; padding: clamp(56px, 9vw, 110px) clamp(20px, 6vw, 80px); }
+        body.eco-mode .ab-band { background: var(--card-bg); }
+        .ab-band .ab-h2 { color: var(--puserve-yellow); margin-bottom: 28px; }
+        .ab-band .ab-prose { color: #eef4f0; font-size: clamp(1.15rem, 2.2vw, 1.55rem); line-height: 1.7; max-width: 58ch; }
+        .ab-rail { width: 100vw; margin-left: calc(50% - 50vw); padding: 24px 0 40px; }
+        .ab-rail .ab-h2 { padding-inline: clamp(20px, 6vw, 80px); margin-bottom: 28px; }
+        .ab-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px clamp(20px, 6vw, 80px) 16px; }
+        .ab-rail.pinned { overflow: hidden; }
+        .ab-rail.pinned .ab-track { overflow: visible; scroll-snap-type: none; width: max-content; }
+        .ab-div { flex: 0 0 min(340px, 82vw); min-height: 300px; scroll-snap-align: start; background: var(--card-bg); border-radius: 16px; padding: 30px 28px; display: flex; flex-direction: column; gap: 10px; }
+        .ab-div .n { font-size: 4.2rem; font-weight: 800; line-height: 1; color: var(--primary-green); }
+        body.eco-mode .ab-div .n { color: var(--puserve-yellow); }
+        .ab-div .n-l { font-size: .85rem; font-weight: 700; color: var(--text-muted); margin-top: -4px; }
+        .ab-div h3 { margin: 14px 0 0; font-size: 1.2rem; font-weight: 800; }
+        .ab-div p { margin: 0; color: var(--text-muted); line-height: 1.65; font-size: .95rem; }
+    </style>
 </head>
 <body>
 
@@ -39,59 +69,61 @@
     </header>
 
     <main class="container">
-
         {% if has_intro %}
-        <section class="pg-section">
-            <h2 class="pg-h2" data-en="Who We Are" data-id="Siapa Kami">Who We Are</h2>
-            <div class="pg-prose">{% include bi-md.html en=ab.intro_en id=ab.intro_id %}</div>
-            {% if ab.founded != nil and ab.founded != '' %}
-            <p class="pg-meta"><span class="l-en">Founded</span><span class="l-id">Berdiri</span> {{ ab.founded | escape }}</p>
-            {% endif %}
-        </section>
-        {% endif %}
-
-        {% if has_vision %}
-        <section class="pg-section">
-            <h2 class="pg-h2" data-en="Vision &amp; Mission" data-id="Visi &amp; Misi">Vision &amp; Mission</h2>
-            <div class="pg-prose">{% include bi-md.html en=ab.vision_en id=ab.vision_id %}</div>
-        </section>
-        {% endif %}
-
-        {% if has_history %}
-        <section class="pg-section">
-            <h2 class="pg-h2" data-en="Our Story" data-id="Perjalanan Kami">Our Story</h2>
-            <div class="pg-prose">{% include bi-md.html en=ab.history_en id=ab.history_id %}</div>
-        </section>
-        {% endif %}
-
-        {% if ab.divisions.size > 0 %}
-        <section class="pg-section">
-            <h2 class="pg-h2" data-en="How We Are Organized" data-id="Struktur Organisasi">How We Are Organized</h2>
-            <div class="pg-grid">
-                {% for d in ab.divisions %}
-                  {% assign members = site.team | where: "division", d.match %}
-                  {% if members.size > 0 %}
-                  <div class="pg-card">
-                      <span class="pg-count">{{ members.size }} <span class="l-en">members</span><span class="l-id">anggota</span></span>
-                      <h3>{% include bi.html en=d.name_en id=d.name_id %}</h3>
-                      {% assign has_desc = false %}
-                      {% if d.desc_en != nil and d.desc_en != '' %}{% assign has_desc = true %}{% endif %}
-                      {% if d.desc_id != nil and d.desc_id != '' %}{% assign has_desc = true %}{% endif %}
-                      {% if has_desc %}
-                      <p>{% include bi.html en=d.desc_en id=d.desc_id %}</p>
-                      {% endif %}
-                  </div>
-                  {% endif %}
-                {% endfor %}
+        <section class="pg-section ab-split">
+            <div class="ab-side">
+                <h2 class="ab-h2" data-en="Who We Are" data-id="Siapa Kami">Who We Are</h2>
+                {% if ab.founded != nil and ab.founded != '' %}
+                <span class="ab-year"><small><span class="l-en">Founded</span><span class="l-id">Berdiri</span></small>{{ ab.founded | escape }}</span>
+                {% endif %}
             </div>
-            <p style="margin-top: 18px;"><a class="pg-btn alt" href="/team.html"><span class="l-en">Meet the team</span><span class="l-id">Kenali tim kami</span></a></p>
+            <div class="ab-prose">{% include bi-md.html en=ab.intro_en id=ab.intro_id %}</div>
         </section>
         {% endif %}
-
+    </main>
+    {% if has_vision %}
+    <section class="ab-band no-depth">
+        <h2 class="ab-h2" data-en="Vision &amp; Mission" data-id="Visi &amp; Misi">Vision &amp; Mission</h2>
+        <div class="ab-prose">{% include bi-md.html en=ab.vision_en id=ab.vision_id %}</div>
+    </section>
+    {% endif %}
+    <main class="container">
+        {% if has_history %}
+        <section class="pg-section ab-split">
+            <div class="ab-side"><h2 class="ab-h2" data-en="Our Story" data-id="Perjalanan Kami">Our Story</h2></div>
+            <div class="ab-prose">{% include bi-md.html en=ab.history_en id=ab.history_id %}</div>
+        </section>
+        {% endif %}
+    </main>
+    {% if ab.divisions.size > 0 %}
+    <section class="ab-rail no-depth">
+        <h2 class="ab-h2" data-en="How We Are Organized" data-id="Struktur Organisasi">How We Are Organized</h2>
+        <div class="ab-track">
+            {% for d in ab.divisions %}
+              {% assign members = site.team | where: "division", d.match %}
+              {% if members.size > 0 %}
+              <div class="ab-div">
+                  <span class="n">{{ members.size }}</span>
+                  <span class="n-l"><span class="l-en">members</span><span class="l-id">anggota</span></span>
+                  <h3>{% include bi.html en=d.name_en id=d.name_id %}</h3>
+                  {% assign has_desc = false %}
+                  {% if d.desc_en != nil and d.desc_en != '' %}{% assign has_desc = true %}{% endif %}
+                  {% if d.desc_id != nil and d.desc_id != '' %}{% assign has_desc = true %}{% endif %}
+                  {% if has_desc %}<p>{% include bi.html en=d.desc_en id=d.desc_id %}</p>{% endif %}
+              </div>
+              {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+    <main class="container">
+        {% if ab.divisions.size > 0 %}
+        <p style="margin: 8px 0 0;"><a class="pg-btn alt" href="/team.html"><span class="l-en">Meet the team</span><span class="l-id">Kenali tim kami</span></a></p>
+        {% endif %}
         {% if ab.affiliations.size > 0 %}
         <section class="pg-section">
-            <h2 class="pg-h2" data-en="Affiliations" data-id="Afiliasi">Affiliations</h2>
-            <div class="logo-grid">
+            <h2 class="ab-h2" data-en="Affiliations" data-id="Afiliasi">Affiliations</h2>
+            <div class="logo-grid" style="margin-top:24px;">
                 {% for a in ab.affiliations %}
                   {% if a.url != nil and a.url != '' %}
                   <a class="logo-tile" href="{{ a.url }}" target="_blank" rel="noopener">
@@ -112,8 +144,8 @@
 
         {% if ab.partners.size > 0 %}
         <section class="pg-section">
-            <h2 class="pg-h2" data-en="Partners" data-id="Mitra">Partners</h2>
-            <div class="logo-grid">
+            <h2 class="ab-h2" data-en="Partners" data-id="Mitra">Partners</h2>
+            <div class="logo-grid" style="margin-top:24px;">
                 {% for p in ab.partners %}
                   {% if p.url != nil and p.url != '' %}
                   <a class="logo-tile" href="{{ p.url }}" target="_blank" rel="noopener">
@@ -141,7 +173,6 @@
         </section>
 
     </main>
-
     {% include footer.html %}
 
 </body>
