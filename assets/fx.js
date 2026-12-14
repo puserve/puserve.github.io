@@ -59,10 +59,9 @@
     }
     const [mx, my, mz] = proj(mark);
     if (mz > 0) {
-      const pulse = reduce ? 0.5 : (now / 1400) % 1;
-      ctx.strokeStyle = `rgba(252,211,77,${1 - pulse})`;
+      ctx.strokeStyle = 'rgba(252,211,77,0.55)';
       ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(mx, my, 4 + pulse * 22, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(mx, my, 11, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = '#fcd34d';
       ctx.beginPath(); ctx.arc(mx, my, 3.5, 0, Math.PI * 2); ctx.fill();
     }
