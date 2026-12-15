@@ -12,6 +12,16 @@
     <meta property="og:image" content="https://puserve.github.io/og-default.png">
     <link rel="icon" type="image/png" href="logos/LOGO_PUSERVE.png">
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Berita utama tampil besar, sisanya kartu */
+        #grid-highlight { grid-template-columns: 1fr; }
+        @media (min-width: 900px) {
+            #grid-highlight .card { flex-direction: row; max-width: none; min-height: 400px; }
+            #grid-highlight .card-img { width: 58%; height: auto; min-height: 400px; object-fit: cover; flex: none; }
+            #grid-highlight .card-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 44px; }
+            #grid-highlight .card-title { font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1.2; }
+        }
+    </style>
 </head>
 <body>
 
@@ -84,23 +94,22 @@
 
             const data = { highlight: [], latest: [], archive: [] };
             const now = new Date();
-
-            for (const fm of files) {
-                if (!fm.title_en && !fm.title_id) continue;
+            const all = files.filter(fm => {
+                if (!fm.title_en && !fm.title_id) return false;
                 const published = parseJakarta(fm.date);
-                // Berita terjadwal (tanggal di masa depan) belum ditampilkan di daftar
-                if (!isNaN(published) && published > now) continue;
-
-                const diffDays = isNaN(published) ? 999 : Math.floor((now - published) / 86400000);
-                if (diffDays <= 3) data.highlight.push(fm);
-                else if (diffDays <= 7) data.latest.push(fm);
-                else data.archive.push(fm);
-            }
-
+                return isNaN(published) || published <= now; // berita terjadwal belum ditampilkan
+            }).sort((x, y) => parseJakarta(y.date) - parseJakarta(x.date));
+            data.highlight = all.slice(0, 1);
+            data.latest = all.slice(1, 7);
+            data.archive = all.slice(7);
             Object.keys(data).forEach(key => {
                 if (!grids[key]) return;
                 data[key].sort((a, b) => parseJakarta(b.date) - parseJakarta(a.date));
-                if (data[key].length === 0) { grids[key].innerHTML = `<div class="empty-state">${emptyMsg}</div>`; return; }
+                const hdr = grids[key].previousElementSibling;
+                const hide = data[key].length === 0 && key !== 'highlight';
+                grids[key].style.display = hide ? 'none' : '';
+                if (hdr && hdr.classList.contains('section-header')) hdr.style.display = hide ? 'none' : '';
+                if (data[key].length === 0) { if (!hide) grids[key].innerHTML = `<div class="empty-state">${emptyMsg}</div>`; return; }
                 grids[key].innerHTML = data[key].map(fm => {
                     const title = lang === 'EN' ? (fm.title_en || fm.title_id) : (fm.title_id || fm.title_en);
                     const img = assetUrl(fm.thumbnail, '/logos/LOGO_PUSERVE.png');
@@ -117,7 +126,7 @@
             });
         } catch (error) {
             console.error(error);
-            Object.values(grids).forEach(grid => { if (grid) grid.innerHTML = `<div class="empty-state" style="color:#ef4444;">${lang === 'EN' ? 'Failed to load data.' : 'Gagal memuat data.'} <small>(${esc(error.message)})</small></div>`; });
+            Object.values(grids).forEach(grid => { if (grid) grid.innerHTML = `<div class="empty-state" style="color:#ef4444;">${lang === 'EN' ? 'Failed to load data.' : 'Gagal memuat data.'}</div>`; });
         }
     }
 
