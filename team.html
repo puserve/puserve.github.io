@@ -47,7 +47,8 @@
             line-height: 1.3 !important;
         }
         /* TAB DIVISI */
-        .team-filter { display: flex; gap: 28px; overflow-x: auto; padding: 14px 0; margin-bottom: 10px; position: sticky; top: 72px; z-index: 20; background: var(--bg-color); scrollbar-width: none; }
+        .team-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; padding: 8px 0 18px; margin-bottom: 6px; }
+        @media (max-width: 768px) { .team-filter { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; } }
         .team-filter::-webkit-scrollbar { display: none; }
         .tf-btn { background: none; border: 0; border-bottom: 3px solid transparent; padding: 6px 0; font: inherit; font-weight: 700; color: var(--text-muted); cursor: pointer; white-space: nowrap; }
         .tf-btn:hover { color: var(--text-color); }
