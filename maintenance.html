@@ -1,67 +1,53 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
-    <title>PUSERVE | Lagi dirapikan</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        :root { --bg: #0a2a1b; --leaf: #8bada0; --yellow: #fcd34d; --text: #eef4f0; }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            min-height: 100vh; background: var(--bg); color: var(--text);
-            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            display: flex; align-items: center; justify-content: center; padding: 32px;
-        }
-        .wrap { display: flex; align-items: flex-end; gap: clamp(28px, 7vw, 90px); max-width: 880px; width: 100%; }
-        .text { flex: 1; min-width: 0; }
-        .brand { font-family: 'Playfair Display', serif; font-weight: 800; font-size: clamp(2.8rem, 9vw, 5.5rem); line-height: 1; margin-bottom: 28px; }
-        h1 { font-size: clamp(1.3rem, 3.4vw, 1.8rem); font-weight: 600; line-height: 1.35; margin-bottom: 14px; }
-        p { color: var(--leaf); line-height: 1.75; max-width: 46ch; }
-        .en { margin-top: 26px; font-size: 0.95rem; }
-        a { color: var(--yellow); text-underline-offset: 4px; }
-        a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+    <title>Maintenance | PUSERVE</title>
+    <link rel="icon" type="image/png" href="/logos/LOGO_PUSERVE.png">
+    <link rel="apple-touch-icon" href="/logos/LOGO_PUSERVE.png">
 
-        svg { width: clamp(120px, 22vw, 210px); flex: none; overflow: visible; }
-        .draw { fill: none; stroke: var(--leaf); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: grow 2.4s ease-out forwards; }
-        .leaf { fill: var(--leaf); opacity: 0; transform-box: fill-box; transform-origin: 0% 100%; animation: unfurl 1.2s ease-out forwards; }
-        .leaf.right { transform-origin: 100% 100%; }
-        .plant { transform-origin: 100px 250px; animation: sway 9s ease-in-out 3s infinite; }
-        .ground { stroke: var(--leaf); stroke-width: 3; stroke-linecap: round; opacity: 0.5; }
-        .bud { fill: var(--yellow); opacity: 0; animation: bloom 0.8s ease-out 3s forwards; }
-        @keyframes grow { to { stroke-dashoffset: 0; } }
-        @keyframes unfurl { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
-        @keyframes bloom { to { opacity: 1; } }
-        @keyframes sway { 0%, 100% { transform: rotate(-1.8deg); } 50% { transform: rotate(1.8deg); } }
-        @media (max-width: 560px) { .wrap { flex-direction: column-reverse; align-items: flex-start; } }
-        @media (prefers-reduced-motion: reduce) {
-            .draw { animation: none; stroke-dashoffset: 0; }
-            .leaf, .bud { animation: none; opacity: 1; }
-            .plant { animation: none; }
-        }
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap');
+
+        html, body { margin: 0; padding: 0; width: 100%; min-height: 100vh; background-color: #051810; color: white; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; overflow-x: hidden; padding: 40px 24px; box-sizing: border-box; }
+
+        .bg-pattern { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(#1a4d33 1px, transparent 1px); background-size: 40px 40px; opacity: 0.1; z-index: -1; }
+
+        .big-word { font-size: clamp(2.6rem, 11vw, 6.5rem); font-weight: 800; color: #fcd34d; margin-bottom: 8px; line-height: 1.1; letter-spacing: -3px; text-shadow: 0 10px 30px rgba(252, 211, 77, 0.2); }
+        .title { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; margin-bottom: 15px; }
+        .desc { font-size: 1.1rem; color: #8bada0; max-width: 520px; margin: 0 0 12px; line-height: 1.6; }
+        .desc.id { font-size: 1rem; margin-bottom: 36px; }
+
+        .back-btn { background-color: #fcd34d; color: #051810; padding: 15px 35px; border-radius: 30px; font-weight: 800; font-size: 1.1rem; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: 0.3s; }
+        .back-btn:hover { background-color: white; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .back-btn:focus-visible { outline: 3px solid #fcd34d; outline-offset: 4px; }
+
+        .leaf-1, .leaf-2 { position: fixed; opacity: 0.3; filter: blur(2px); z-index: -1; }
+        .leaf-1 { top: 10%; left: 10%; font-size: 5rem; animation: float 6s ease-in-out infinite; }
+        .leaf-2 { bottom: 10%; right: 10%; font-size: 8rem; animation: float 8s ease-in-out infinite reverse; }
+
+        @keyframes float { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(10deg); } 100% { transform: translateY(0px) rotate(0deg); } }
+        @media (prefers-reduced-motion: reduce) { .leaf-1, .leaf-2 { animation: none; } .back-btn { transition: none; } }
     </style>
 </head>
 <body>
-    <div class="wrap">
-        <div class="text">
-            <div class="brand">PUSERVE</div>
-            <h1>Website ini lagi kami rapikan.</h1>
-            <p>Beberapa halaman mungkin belum bisa dibuka untuk sementara. Kabar terbaru kami taruh di <a href="https://www.instagram.com/puserve.presuniv" target="_blank" rel="noopener">Instagram</a>.</p>
-            <p class="en">We're tidying up the website, so some pages may be unavailable for now. Updates are on <a href="https://www.instagram.com/puserve.presuniv" target="_blank" rel="noopener">Instagram</a>.</p>
-        </div>
-        <svg viewBox="0 0 200 260" aria-hidden="true">
-            <line class="ground" x1="40" y1="252" x2="160" y2="252"/>
-            <g class="plant">
-                <path class="draw" pathLength="1" d="M100 250 C98 200 104 150 100 90"/>
-                <path class="leaf" style="animation-delay:1.2s" d="M100 190 C70 190 48 170 44 142 C72 140 98 158 100 190Z"/>
-                <path class="leaf right" style="animation-delay:1.7s" d="M100 150 C130 150 152 130 156 102 C128 100 102 118 100 150Z"/>
-                <path class="leaf" style="animation-delay:2.2s" d="M100 112 C80 112 66 98 64 80 C82 80 98 92 100 112Z"/>
-                <circle class="bud" cx="100" cy="84" r="7"/>
-            </g>
-        </svg>
-    </div>
+    <div class="bg-pattern"></div>
+    <div class="leaf-1" aria-hidden="true">🍃</div>
+    <div class="leaf-2" aria-hidden="true">🌲</div>
+
+    <img src="/logos/LOGO_PUSERVE.png" alt="PUSERVE" style="width: 80px; margin-bottom: 20px;">
+
+    <div class="big-word">Maintenance</div>
+    <div class="title">We're planting something new.</div>
+    <p class="desc">The PUSERVE website is being updated. Please check back soon. In the meantime, you can find our latest news on Instagram.</p>
+    <p class="desc id">Website PUSERVE sedang diperbarui. Silakan kembali lagi nanti. Kabar terbaru bisa dilihat di Instagram kami.</p>
+
+    <a href="https://www.instagram.com/puserve.presuniv" target="_blank" rel="noopener" class="back-btn">
+        Follow us on Instagram
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </a>
 </body>
 </html>
