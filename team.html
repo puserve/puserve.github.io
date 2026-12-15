@@ -125,9 +125,7 @@
                     "thumbnail": {{ m.thumbnail | jsonify }},
                     "position": {{ m.position | jsonify }},
                     "division": {{ m.division | jsonify }},
-                    "major": {{ m.major | jsonify }},
-                    "student_id": {{ m.student_id | jsonify }},
-                    "email": {{ m.email | jsonify }}
+                    "major": {{ m.major | jsonify }}
                 }
               {% endif %}
             {% endfor %}
@@ -234,12 +232,12 @@
                 document.getElementById('row-id').style.display = 'none';
             } else {
                 document.getElementById('row-major').style.display = 'flex';
-                document.getElementById('row-id').style.display = 'flex';
                 document.getElementById('modal-t-major').innerText = fm.major || '-';
-                document.getElementById('modal-t-id').innerText = fm.student_id || '-';
             }
 
-            document.getElementById('modal-t-email').innerText = fm.email || '-';
+            // Data pribadi (NIM, email) tidak lagi ditampilkan di web publik
+            document.getElementById('row-id').style.display = 'none';
+            document.getElementById('row-email').style.display = 'none';
             document.getElementById('team-modal').classList.add('show');
         }
 
