@@ -1,0 +1,8 @@
+enabled: true
+title_en: "Welcome to PUSERVE"
+title_id: "Selamat datang di PUSERVE"
+text_en: "Explore our latest events and news."
+text_id: "Lihat kegiatan dan berita terbaru kami."
+button_en: "See Events"
+button_id: "Lihat Kegiatan"
+button_link: "/events.html"
