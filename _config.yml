@@ -8,7 +8,7 @@ contact_endpoint: ""
 
 # Analitik ringan tanpa cookie (opsional). Daftar gratis di goatcounter.com, lalu isi kode situs di sini.
 # Contoh: kalau alamat dashboard Anda https://puserve.goatcounter.com, isi dengan "puserve". Kosong = analitik mati.
-goatcounter_code: ""
+goatcounter_code: "puserve"
 
 # Gambar utama beranda untuk thumbnail di Google dan pratinjau saat link dibagikan.
 # Isi dengan PATH file di repo, contoh: "/uploads/foto-beranda.jpg" (disarankan foto asli 1200x630, tanpa teks di dalamnya).
