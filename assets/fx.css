@@ -4,7 +4,7 @@
 
 /* Hero mundur ke dalam layar saat di-scroll */
 .hero-content-center { transform-origin: 50% 60%; transform: translate3d(0, calc(var(--p) * -60px), calc(var(--p) * -420px)) rotateX(calc(var(--p) * 38deg)); opacity: calc(1 - var(--p) * 1.4); will-change: transform, opacity; }
-.bg-img { transform: scale(calc(1 + var(--p) * .12)); filter: saturate(calc(1 - var(--p) * .6)); }
+.bg-img { transform: scale(calc(1 + var(--p) * .12)); translate: 0 calc(var(--p) * 90px); filter: saturate(calc(1 - var(--p) * .6)); }
 .aqi-top-left { opacity: calc(1 - var(--p) * 2); }
 
 /* Indikator menu: garis bawah yang meregang */
@@ -15,8 +15,8 @@
 
 /* Kartu: gambar membesar pelan saat disorot */
 .card { overflow: hidden; }
-.card-img { transition: transform .8s cubic-bezier(.16,1,.3,1); }
-.card:hover .card-img { transform: scale(1.05); }
+.card-img { transform: scale(1.12); transition: transform .8s cubic-bezier(.16,1,.3,1); }
+.card:hover .card-img { transform: scale(1.18); }
 
 /* Skeleton: kilau menyapu */
 .skeleton { position: relative; overflow: hidden; animation: none !important; }
@@ -31,7 +31,26 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, input:focu
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
+/* Kedalaman: judul halaman dalam bergerak lebih pelan dari scroll, gambar kartu bergeser di dalam bingkainya */
+.page-hero { --p: 0; }
+.page-hero > * { translate: 0 calc(var(--p) * 50px); }
+@supports (animation-timeline: view()) {
+  @keyframes fxPar { from { translate: 0 -5%; } to { translate: 0 5%; } }
+  .card-img { animation: fxPar linear both; animation-timeline: view(); }
+}
+
+/* Tombol: menyusut saat ditekan lalu memantul kembali */
+button, .btn-massive-primary, .btn-join, .pg-btn, .back-btn, .tf-btn { transition: scale .35s cubic-bezier(.34,1.56,.64,1), background-color .3s, color .3s, transform .3s, box-shadow .3s, border-color .3s; }
+button:active, .btn-massive-primary:active, .btn-join:active, .pg-btn:active, .back-btn:active, .tf-btn:active { scale: .95; transition-duration: .1s; }
+
+/* Ganti tema: lingkaran membesar dari tombol */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
 @media (prefers-reduced-motion: reduce) {
+  .bg-img, .page-hero > *, .card-img { translate: none !important; animation: none !important; }
+  button:active, .btn-massive-primary:active, .btn-join:active { scale: 1; }
   .hero-content-center, .bg-img { transform: none !important; }
   .skeleton::after, .card-img { transition: none; animation: none; }
 }
