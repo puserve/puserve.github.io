@@ -30,6 +30,60 @@
 {% endif %}
 
 
+{% if site.data.intro.enabled %}
+<style>
+    @property --pm { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+    html.pu-intro { overflow: hidden; }
+    #pu-intro {
+        position: fixed; inset: 0; z-index: 99995; background: #051810; display: flex; align-items: center; justify-content: center; --pm: 0%;
+        -webkit-mask-image: linear-gradient(to top, transparent calc(var(--pm) - 35%), #000 var(--pm));
+        mask-image: linear-gradient(to top, transparent calc(var(--pm) - 35%), #000 var(--pm));
+    }
+    #pu-intro img { width: 92px; height: auto; opacity: 0; filter: blur(20px); }
+</style>
+<script>
+    // ANIMASI PEMBUKA: logo muncul dari buram, lalu layar hijau tersapu naik dengan tepi lembut.
+    // Sapuan baru jalan setelah halaman selesai dimuat (maks. 3,5 detik). Klik untuk melewati.
+    (function () {
+        var p = location.pathname;
+        if (p !== '/' && p !== '/index.html') return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try { if (sessionStorage.getItem('puserve_intro')) return; sessionStorage.setItem('puserve_intro', '1'); } catch (e) { return; }
+        var d = document.documentElement;
+        d.classList.add('pu-intro');
+        var o = document.createElement('div');
+        o.id = 'pu-intro'; o.setAttribute('aria-hidden', 'true');
+        o.innerHTML = '<img src="/logos/LOGO_PUSERVE.png" alt="">';
+        document.body.insertBefore(o, document.body.firstChild);
+        var logo = o.firstChild, finished = false;
+        function end() {
+            if (finished) return; finished = true;
+            d.classList.remove('pu-intro');
+            if (o.parentNode) o.parentNode.removeChild(o);
+            document.dispatchEvent(new Event('intro-done'));
+        }
+        o.addEventListener('click', end);
+        setTimeout(end, 6000); // pengaman
+        logo.animate([{ opacity: 0, filter: 'blur(20px)', transform: 'scale(.92)' }, { opacity: 1, filter: 'blur(0px)', transform: 'scale(1)' }],
+            { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+        var ready = new Promise(function (r) {
+            if (document.readyState === 'complete') r(); else { addEventListener('load', r); setTimeout(r, 3500); }
+        });
+        var hold = new Promise(function (r) { setTimeout(r, 1100); });
+        Promise.all([ready, hold]).then(function () {
+            if (finished) return;
+            logo.animate([{ opacity: 1, filter: 'blur(0px)', transform: 'scale(1)' }, { opacity: 0, filter: 'blur(16px)', transform: 'scale(1.06)' }],
+                { duration: 500, easing: 'ease-in', fill: 'forwards' });
+            setTimeout(function () {
+                if (finished) return;
+                var a = o.animate([{ '--pm': '0%' }, { '--pm': '135%' }], { duration: 1100, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+                a.finished.then(end).catch(end);
+            }, 200);
+        });
+    })();
+</script>
+{% endif %}
+
 {% assign pop = site.data.popup %}
 {% if pop.enabled %}
 <style>
@@ -71,7 +125,11 @@
             if (e.target === el || (e.target.closest && (e.target.closest('.pu-x') || e.target.closest('a')))) close();
         });
         addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-        function go() { setTimeout(show, 600); }
+        function go() {
+            if (document.documentElement.classList.contains('pu-intro')) {
+                document.addEventListener('intro-done', function () { setTimeout(show, 500); }, { once: true });
+            } else { setTimeout(show, 600); }
+        }
         if (document.readyState === 'complete') go(); else addEventListener('load', go);
     })();
 </script>
