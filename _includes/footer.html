@@ -329,6 +329,7 @@
 </script>
 
 {% if site.goatcounter_code != nil and site.goatcounter_code != '' %}
+<script>try { if (localStorage.getItem('puserve_preview') === '1') localStorage.setItem('skipgc', 't'); } catch (e) {}</script>
 <!-- Analitik ringan tanpa cookie (GoatCounter). Aktif kalau goatcounter_code diisi di _config.yml -->
-<script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 {% endif %}
