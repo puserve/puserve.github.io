@@ -1,6 +1,6 @@
 ---
 title: Tatya Aura Putri
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/6E3A8551-50kb.jpeg
 position: Member
 division: Research, Observation, and Innovation
 major: International Relations
