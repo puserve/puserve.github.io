@@ -1,6 +1,6 @@
 ---
 title: Steiryn Cersey Kately Sumajow
-thumbnail: /uploads/2-500kb.jpeg
+thumbnail: /uploads/6E3A7557-50kb.jpeg
 position: Vice Chairperson 1
 division: Board of Director
 major: International Relations
