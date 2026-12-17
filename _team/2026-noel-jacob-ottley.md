@@ -1,6 +1,6 @@
 ---
 title: Noel Jacob Ottley
-thumbnail: /uploads/3-500kb.jpeg
+thumbnail: /uploads/6E3A7479-50kb.jpeg
 position: Vice Chairperson 2
 division: Board of Director
 major: International Relations
