@@ -1,6 +1,6 @@
 ---
 title: Aurelia Caecillia Patricia Kaparang
-thumbnail: /uploads/6E3A8597-50kb.jpeg
+thumbnail: /uploads/6E3A8593-50kb.jpeg
 position: Member
 division: Research, Observation, and Innovation
 major: ''
