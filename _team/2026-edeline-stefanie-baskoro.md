@@ -1,6 +1,6 @@
 ---
 title: Edeline Stefanie Baskoro
-thumbnail: /uploads/1-500kb.jpeg
+thumbnail: /uploads/6E3A7448-50kb.jpeg
 position: Chairperson
 division: Board of Director
 major: International Relations
