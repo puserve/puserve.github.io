@@ -1,6 +1,6 @@
 ---
 title: Khailah Berlian Istiqomah
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/1000011606-50kb.jpeg
 position: Member
 division: Multimedia
 major: International Relations
