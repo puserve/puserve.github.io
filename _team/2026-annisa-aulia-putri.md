@@ -1,6 +1,6 @@
 ---
 title: Annisa Aulia Puri
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/IMG_7226-50kb.jpg
 position: Member
 division: Documentation
 major: ''
