@@ -1,6 +1,6 @@
 ---
 title: I Gusti Gedhe Wastu Widyadana
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/6E3A7561-50kb.jpeg
 position: Vice Head of Division
 division: General Resources
 major: International Relations
