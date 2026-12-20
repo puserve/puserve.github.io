@@ -1,6 +1,6 @@
 ---
 title: Kayla Fellycia Supriadi
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/6E3A7505-50kb.jpeg
 position: Member
 division: Internal Public Relations
 major: ''
