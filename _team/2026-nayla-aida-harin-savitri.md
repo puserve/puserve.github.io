@@ -1,6 +1,6 @@
 ---
 title: Nayla Aida Harin Savitri
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/6E3A7423-50kb.jpeg
 position: Vice Head of Division
 division: Internal Public Relations
 major: International Relations
