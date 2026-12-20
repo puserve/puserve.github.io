@@ -1,6 +1,6 @@
 ---
 title: Nada Citra Indah
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/6E3A8624-50kb.jpeg
 position: Head of Division
 division: Secretary
 major: International Relations
