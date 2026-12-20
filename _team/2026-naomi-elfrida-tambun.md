@@ -1,6 +1,6 @@
 ---
 title: Naomi Elfrida Tambun
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/6E3A8629-50kb.jpeg
 position: Member
 division: Secretary
 major: ''
