@@ -1,6 +1,6 @@
 ---
 title: Hafiz Izzandi Pratama
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/IMG_2603-50kb.jpeg
 position: Head of Division
 division: General Resources
 major: International Relations
