@@ -1,6 +1,6 @@
 ---
 title: Satria Azzura
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/IMG_2601-50kb.jpeg
 position: Member
 division: General Resources
 major: ''
