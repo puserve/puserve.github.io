@@ -1,6 +1,6 @@
 ---
 title: Sydney Alexander Pajow
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/IMG_7211-50kb.jpg
 position: Member
 division: Documentation
 major: ''
