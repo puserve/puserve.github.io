@@ -1,6 +1,6 @@
 ---
 title: Desyafira Bharanita
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/6E3A7532-50kb.jpeg
 position: Member
 division: Human Resources
 major: ''
