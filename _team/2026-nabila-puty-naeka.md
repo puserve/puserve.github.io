@@ -1,6 +1,6 @@
 ---
 title: Nabila Puty Naeka
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/6E3A8473-50kb.jpeg
 position: Vice Head of Division
 division: Multimedia
 major: International Relations
