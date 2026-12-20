@@ -1,6 +1,6 @@
 ---
 title: Syakira Hanna Ghalbi
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/IMG_6038-50kb.jpg
 position: Member
 division: Treasure
 major: ''
