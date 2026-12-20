@@ -1,6 +1,6 @@
 ---
 title: Herna Siti Nurhaliza
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/6E3A8509-50kb.jpeg
 position: Vice Head of Division
 division: External Public Relations
 major: International Relations
