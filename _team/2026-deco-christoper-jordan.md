@@ -1,6 +1,6 @@
 ---
 title: Deco Christoper Jordan
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/1000011604-50kb.jpeg
 position: Member
 division: Multimedia
 major: ''
