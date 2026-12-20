@@ -1,6 +1,6 @@
 ---
 title: Alviamira Agustin
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/6E3A8623-50kb.jpeg
 position: Vice Head of Division
 division: Secretary
 major: International Relations
