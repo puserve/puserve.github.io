@@ -1,6 +1,6 @@
 ---
 title: Wulan Dewi Apriyanti
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/6E3A8610-50kb.jpeg
 position: Member
 division: Secretary
 major: ''
