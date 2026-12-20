@@ -1,6 +1,6 @@
 ---
 title: Farhah Afifah Humairoh
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/IMG_7256-50kb.jpg
 position: Head of Division
 division: Documentation
 major: International Relations
