@@ -1,6 +1,6 @@
 ---
 title: Dellano Lionell Sumanti
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/IMG_6036-50kb.jpg
 position: Member
 division: Treasure
 major: ''
