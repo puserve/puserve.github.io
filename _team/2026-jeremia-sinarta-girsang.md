@@ -1,6 +1,6 @@
 ---
 title: Jeremia Sinarta Girsang
-thumbnail: /uploads/LOGO_PUSERVE.png
+thumbnail: /uploads/IMG_7254-50kb.jpg
 position: Vice Head of Division
 division: Documentation
 major: International Relations
